@@ -1,0 +1,117 @@
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/showcase.png[/img]
+
+[h1]Break the limits. Build the battle you actually wanted.[/h1]
+Pick any country, coalition, or all-unit division, grab a ready-made deck, and turn Skirmish or Multiplayer into an absolute spectacle. Field a disciplined conventional army, hold the line against the Zombie Horde, or solve a light infantry problem with a 250 kt thermonuclear bomber.
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/divisions.jpg[/img]
+
+Choose a country, coalition, or all-unit division — ready-made decks get you into battle immediately, and the expanded armory & scrolling deck creator give you room to build your own.
+
+[table]
+[tr]
+[th]Mode[/th]
+[th]Reserves[/th]
+[th]Best for[/th]
+[/tr]
+[tr]
+[td][b]Unlimited[/b][/td]
+[td][b]999 units per card[/b] at every veterancy[/td]
+[td]Sandbox chaos, huge armies, and discovering how many tanks your PC considers unreasonable.[/td]
+[/tr]
+[tr]
+[td][b]Balanced (Dynamic)[/b][/td]
+[td]Unit-specific counts from standard divisions[/td]
+[td]Broad rosters with tighter reserves and meaningful veterancy picks.[/td]
+[/tr]
+[tr]
+[td][b]Balanced (Static)[/b][/td]
+[td]Equal counts per veterancy tier across units[/td]
+[td]Fair sandbox fights where elite troops actually cost numbers.[/td]
+[/tr]
+[/table]
+
+[i]Balanced trims reserves, not sandbox toys — agree on house rules before somebody calls a nuclear bomber "close air support."[/i]
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/zombies.jpg[/img]
+
+Field NATO or PACT [b]Zombie Horde[/b] divisions — or bring a conventional army and try to keep your front line from becoming lunch. Seven undead roles that never rout:
+[list]
+[*][b]Swarm[/b] ([i]Z Costco Apocalypse Pack[/i]) — fast, cheap bodies in bulk
+[*][b]Breaker[/b] ([i]Z Door-Kicker Therapy Group[/i]) — heavy melee armor-crackers
+[*][b]Screecher[/b] ([i]Z No-Fly Screaming Department[/i]) — anti-air spore spitters
+[*][b]Stalker[/b] ([i]Z Stream-Sniper Recon[/i]) — stealthy sprinting scouts
+[*][b]Smoker[/b] ([i]Z Vape Supplier[/i]) — smoke cover + bottomless supply
+[*][b]Pack Leader[/b] ([i]Z Sigma Bite Council[/i]) — command squad keeping the pack lethal
+[*][b]Demolisher[/b] ([i]Z Structural Integrity Auditor[/i]) — walking siege charge
+[/list]
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/sandbox.jpg[/img]
+
+Keep an enormous army fueled, fortify a stronghold, or reach for something wildly unfair:
+[list]
+[*][b]Bottomless supply vehicles[/b] — [i]Heli Zopium Express[/i], [i]Truck-Kun Logistics[/i], and [i]Aqua Uber[/i] carry [b]2,000,000 supply[/b] each.
+[*][b]Fortified bases[/b] — [i]National Copium Reserve[/i], [i]Basement Survival Pack[/i], and the missile-armed [i]Doomscroll Kiosk[/i].
+[*][b]Two nuclear bombers[/b] — [i]Democracy Delivery Bomber[/i] (50 kt) and [i]Touch-Grass Event Bomber[/i] (250 kt).
+[*][b]Cheat units[/b] — [i]Literally Illegal Stuff[/i] and [i]Airspace Privacy Violator[/i] for pure sandbox experiments.
+[/list]
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/battles.jpg[/img]
+
+[list]
+[*][b]80 deck slots per category[/b]
+[*]Starting resources and destruction targets up to [b]2,000,000[/b]
+[*]Income and upkeep up to [b]x99[/b], plus expanded time limits (including unlimited)
+[*][b]297 aircraft slots[/b] with a scrolling off-map air panel
+[/list]
+[i]Your frame rate may want a word about that last one.[/i]
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/interface.jpg[/img]
+
+[list]
+[*][b]Air splash damage[/b] — ground blasts now damage helicopters and low-flying jets in the shockwave.
+[*][b]Charcoal HUD & cleaner panels[/b] — dark HUD theme plus streamlined resource, score, minimap, beacon, selection, off-map, and chat panels built for huge battles.
+[/list]
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/compatibility.jpg[/img]
+
+[url=https://github.com/dary1337/yuri-warno-toolkit]Yuri's WARNO Toolkit (YWT)[/url] lets you:
+[list]
+[*]Combine any mod with YSM or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3387658237]WTO[/url] (realistic ranges & pacing), toggle features, and tune numbers.
+[*]Edit units, veterancy, and transports — and create, recover, or save decks too huge for in-game codes.
+[*]One-click install supported mods with game-version matching, backups, and rollback.
+[/list]
+
+[hr][/hr]
+
+[img]https://raw.githubusercontent.com/Yokaiste/YSM/master/docs/assets/headers/play.jpg[/img]
+
+[olist]
+[*]Subscribe and let Steam finish downloading.
+[*]Enable [b]YSM[/b] in WARNO's [b]Mod Center[/b].
+[*]Pick a ready-made deck or build your own, then launch Skirmish or Multiplayer.
+[/olist]
+[i]Multiplayer requires matching mod builds for all players.[/i]
+
+[h2]Chat emblems[/h2]
+Drop YSM emblems into lobby chat or nicknames with:
+[list]
+[*][b]#YSM[/b] · [b]#YSM_FLAG[/b]
+[*][b]#YSM_DIVISION_NATO[/b] · [b]#YSM_DIVISION_PACT[/b]
+[*][b]#YSM_DIVISION_NATO_BALANCED[/b] · [b]#YSM_DIVISION_PACT_BALANCED[/b]
+[/list]
+
+Share battles, ask questions, or report bugs on [url=https://discord.gg/33Sqn6dTjf]YSM Community Discord[/url].
+
+By Yokaiste · Built with [url=https://github.com/Yokaiste/YMB]Yokaiste's Mod Builder[/url] · [url=https://github.com/Yokaiste/YSM]Source & customization guide[/url]

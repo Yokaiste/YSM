@@ -1,0 +1,77 @@
+version: 3
+id: ysm.sandbox.supply-units
+name: YSM Supply Units
+description: Resupply by helicopter, truck, or amphibious carrier with enormous supply reserves.
+enabled: true
+scope: prod
+# Cloned from vanilla units.
+optional: true
+files:
+  - op: copy
+    source: { root: patch, path: assets }
+    destination: GameData/Assets/2D/Interface/Common/UnitsIcons/NATO
+    expect: { files: 3 }
+variables:
+  supplyUnits:
+    - { id: YS_Supply_Heli, from: Descriptor_Unit_Mi_26_SOV, guid: 'GUID:{ABF52943-585B-4F63-9DFA-C0703C4B63D7}', cost: 280, nameToken: YSHELI, icon: ys-heli.png }
+    - { id: YS_Supply_Truck, from: Descriptor_Unit_Volvo_N10_supply_BEL, guid: 'GUID:{2A9120F1-D95F-4BDC-886F-8F80F26450C4}', cost: 160, nameToken: YSTRUCK, icon: ys-truck.png }
+    - { id: YS_Supply_Amphibious, from: Descriptor_Unit_LARC_60_supply_US, guid: 'GUID:{509F1A35-38C6-4755-BF6F-A9308DD0611C}', cost: 230, nameToken: YSAMPHIB, icon: ys-amphibious.png }
+targets:
+  - file: GameData/Generated/Gameplay/TacticalUnits.ndf
+    operations:
+      - forEach: ${supplyUnits}
+        as: unit
+        do:
+          - op: copy
+            leadingComment: '${commentDirectives.forceInclude}'
+            selector: { kind: object, by: name, value: '${unit.from}' }
+            destination: { name: 'Descriptor_Unit_${unit.id}' }
+          - op: add
+            selector:
+              kind: collection
+              by: path
+              value: 'Descriptor_Unit_${unit.id}.ModulesDescriptors.[TTagsModuleDescriptor].TagSet'
+            position: { mode: before, anchor: '"Unite"' }
+            value:
+              $raw: '"UNITE_${unit.id}",'
+          - op: remove
+            allowNoChange: 'compatibility: source supply unit may not declare UpgradeFromUnit'
+            selector:
+              kind: field
+              by: path
+              value: 'Descriptor_Unit_${unit.id}.ModulesDescriptors.[TUnitUIModuleDescriptor].UpgradeFromUnit'
+          - forEach:
+              - { at: DescriptorId, value: '${unit.guid}' }
+              - { at: ClassNameForDebug, value: "'Unit_${unit.id}'" }
+              - { at: 'ModulesDescriptors.[TTypeUnitModuleDescriptor].MotherCountry', value: "'${modTag}'" }
+              - { at: 'ModulesDescriptors.[TSupplyModuleDescriptor].SupplyCapacity', value: '${unlimitedSupplyCapacity}' }
+              - at: ModulesDescriptors.[TProductionModuleDescriptor].ProductionRessourcesNeeded
+                value: |-
+                  MAP [
+                      ($/GFX/Resources/Resource_CommandPoints, ${round(unit.cost * multipliers.cost * supplyCostMultiplier)}),
+                  ]
+              - { at: 'ModulesDescriptors.[TUnitUIModuleDescriptor].NameToken', value: "'${unit.nameToken}'" }
+              - { at: 'ModulesDescriptors.[TUnitUIModuleDescriptor].ButtonTexture', value: "'Texture_Button_Unit_${unit.id}'" }
+            as: edit
+            do:
+              - op: modify
+                selector: { kind: field, by: path, value: 'Descriptor_Unit_${unit.id}.${edit.at}' }
+                value:
+                  $raw: ${edit.value}
+  - file: GameData/Generated/UserInterface/Textures/ButtonTexturesUnites.ndf
+    operations:
+      - forEach: ${supplyUnits}
+        as: unit
+        do:
+          - op: add
+            selector: { kind: collection, by: path, value: UnitButtonTextureAdditionalBank.Textures }
+            value:
+              $raw: '("Texture_Button_Unit_${unit.id}", MAP [( ~/ComponentState/Normal, TUIResourceTexture( FileName = "GameData:/Assets/2D/Interface/Common/UnitsIcons/NATO/${unit.icon}"))]),'
+generators:
+  - id: supply_units
+    root: mod
+    project: generator
+    binary: ysm
+    entry: supply_units
+    tests:
+      - { id: entity_modules, when: before }

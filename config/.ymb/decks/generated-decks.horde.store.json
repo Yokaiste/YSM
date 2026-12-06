@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "nextDivisionNameToken": 69,
+  "nextDeckNameToken": 69,
+  "divisions": {
+    "YSM_ZOMBIE_HORDE_BLUE_UNLIMITED": {
+      "guid": "6c1a601c-68c8-448d-8046-26df738949b8",
+      "divisionNameToken": "YD00000067",
+      "deckNameToken": "YK00000067"
+    },
+    "YSM_ZOMBIE_HORDE_RED_UNLIMITED": {
+      "guid": "0b364445-e1bb-4894-a939-4de3eac688b3",
+      "divisionNameToken": "YD00000068",
+      "deckNameToken": "YK00000068"
+    }
+  },
+  "serializer": {
+    "nextDivisionId": 477,
+    "nextUnitId": 23,
+    "divisionIds": {
+      "Descriptor_Deck_Division_YSM_ZOMBIE_HORDE_BLUE_UNLIMITED": 475,
+      "Descriptor_Deck_Division_YSM_ZOMBIE_HORDE_RED_UNLIMITED": 476
+    },
+    "unitIds": {}
+  }
+}

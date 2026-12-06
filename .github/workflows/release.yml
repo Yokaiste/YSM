@@ -1,0 +1,224 @@
+name: Check and release YSM
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+    inputs:
+      ymb_ref:
+        description: Optional YMB branch, tag, or SHA override (defaults to latest matching YMB release)
+        type: string
+        required: false
+        default: ""
+      publish:
+        description: Publish release when run on a configured release branch
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('mod-pr-{0}-{1}', github.repository, github.ref) || format('mod-ref-{0}-{1}', github.repository, github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  package:
+    outputs:
+      publish: ${{ steps.prepare.outputs.publish }}
+      ymb_ref: ${{ steps.ymb_ref.outputs.ref }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      YMB_PROJECT: YSM
+      YMB_MOD_ID: ysm
+      YMB_MANUAL_PUBLISH: ${{ inputs.publish }}
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: YMB
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: YMB/mods/YSM
+          persist-credentials: false
+
+      - name: Resolve matching YMB release
+        id: ymb_ref
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YMB_REF_OVERRIDE: ${{ inputs.ymb_ref }}
+        run: |
+          $raw = Get-Content -LiteralPath (Join-Path $pwd "YMB/mods/$env:YMB_PROJECT/config/ymb.mod.yaml") -Raw
+          $req = '*'; $relVer = ''
+          if ($raw.TrimStart().StartsWith('{')) {
+            $doc = $raw | ConvertFrom-Json
+            if ($doc.requires) { $req = [string]$doc.requires }
+            if ($doc.release -and $doc.release.version) { $relVer = [string]$doc.release.version }
+          } else {
+            if ($raw -match '(?m)^requires\s*:\s*["'']?([^"''#\r\n]+?)["'']?\s*(?:#.*)?$') { $req = $Matches[1].Trim() }
+            if ($raw -match '(?ms)^release:[ \t]*(?:#[^\r\n]*)?\r?\n(.*?)(?=^[A-Za-z_][A-Za-z0-9_-]*:|\z)') {
+              if ($Matches[1] -match '(?m)^[ \t]+version\s*:\s*["'']?([^"''#\r\n]+?)["'']?\s*(?:#.*)?$') { $relVer = $Matches[1].Trim() }
+            }
+          }
+          $branch = if ($env:GITHUB_EVENT_NAME -eq 'pull_request' -and $env:GITHUB_BASE_REF) { [string]$env:GITHUB_BASE_REF } else { [string]$env:GITHUB_REF_NAME }
+          $wantPre = $branch -match '^(?i:beta|dev|preview|alpha|rc)$|(?:^|-)(?i:pre|preview|beta|alpha|rc|dev)(?:\.|$)'
+          if ($req -match '-[0-9A-Za-z.-]+') { $wantPre = $true }
+          $pv = $null
+          if ($relVer -and [System.Management.Automation.SemanticVersion]::TryParse($relVer, [ref]$pv) -and $pv.PreReleaseLabel) { $wantPre = $true }
+          if ($env:YMB_REF_OVERRIDE) {
+            "ref=$($env:YMB_REF_OVERRIDE)" >> $env:GITHUB_OUTPUT
+            "prefer_prerelease=$($wantPre.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          function Test-Req([System.Management.Automation.SemanticVersion] $Ver, [string] $Expr) {
+            if (-not $Expr -or $Expr -eq '*') { return $true }
+            $clean = [System.Management.Automation.SemanticVersion]::new($Ver.Major, $Ver.Minor, $Ver.Patch, $Ver.PreReleaseLabel, $null)
+            foreach ($rawClause in ($Expr -split ',')) {
+              $clause = $rawClause.Trim()
+              if (-not $clause -or $clause -eq '*') { continue }
+              if ($clause -notmatch '^(?<op>>=|<=|>|<|=|\^|~)?\s*(?<maj>0|[1-9][0-9]*|[*xX])(?:\.(?<min>0|[1-9][0-9]*|[*xX])(?:\.(?<pat>0|[1-9][0-9]*|[*xX])(?:-(?<pre>[0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?)?)?$') { return $false }
+              $op = if ($Matches['op']) { $Matches['op'] } else { '^' }
+              $w = { param($s) $s -eq '*' -or $s -eq 'x' -or $s -eq 'X' }
+              if (& $w $Matches['maj']) { continue }
+              $maj = [int]$Matches['maj']
+              $hasMin = [bool]$Matches['min'] -and -not (& $w $Matches['min'])
+              $hasPat = [bool]$Matches['pat'] -and -not (& $w $Matches['pat'])
+              $min = if ($hasMin) { [int]$Matches['min'] } else { 0 }
+              $pat = if ($hasPat) { [int]$Matches['pat'] } else { 0 }
+              $pre = $Matches['pre']
+              $bound = [System.Management.Automation.SemanticVersion]::new($maj, $min, $pat, $(if ($pre) { $pre } else { $null }), $null)
+              if ((& $w $Matches['min']) -or (& $w $Matches['pat'])) { if ($Ver.Major -ne $maj -or ($hasMin -and $Ver.Minor -ne $min)) { return $false }; continue }
+              $ok = switch ($op) {
+                '='  { if ($hasPat) { $clean -eq $bound } elseif ($hasMin) { $Ver.Major -eq $maj -and $Ver.Minor -eq $min -and $clean -ge $bound } else { $Ver.Major -eq $maj -and $clean -ge $bound } }
+                '>'  { if ($hasPat) { $clean -gt $bound } elseif ($hasMin) { $clean -ge ([System.Management.Automation.SemanticVersion]::new($maj, $min + 1, 0)) } else { $clean -ge ([System.Management.Automation.SemanticVersion]::new($maj + 1, 0, 0)) } }
+                '>=' { $clean -ge $bound }
+                '<'  { if ($pre) { $clean -lt $bound } else { ($Ver.Major -lt $maj) -or ($Ver.Major -eq $maj -and $Ver.Minor -lt $min) -or ($Ver.Major -eq $maj -and $Ver.Minor -eq $min -and $Ver.Patch -lt $pat) } }
+                '<=' { if ($hasPat) { $clean -le $bound } elseif ($hasMin) { ($Ver.Major -lt $maj) -or ($Ver.Major -eq $maj -and $Ver.Minor -le $min) } else { $Ver.Major -le $maj } }
+                '~'  { $clean -ge $bound -and $Ver.Major -eq $maj -and (-not $hasMin -or $Ver.Minor -eq $min) }
+                '^'  { $up = if ($maj -gt 0) { $Ver.Major -eq $maj } elseif ($hasMin -and $min -gt 0) { $Ver.Major -eq 0 -and $Ver.Minor -eq $min } elseif ($hasMin -and $hasPat) { $Ver.Major -eq 0 -and $Ver.Minor -eq 0 -and $Ver.Patch -eq $pat } elseif ($hasMin) { $Ver.Major -eq 0 -and $Ver.Minor -eq 0 } else { $Ver.Major -eq 0 }; $clean -ge $bound -and $up }
+                default { $false }
+              }
+              if (-not $ok) { return $false }
+            }
+            $true
+          }
+          $tagPages = (gh api --paginate --slurp 'repos/Yokaiste/YMB/tags?per_page=100') | ConvertFrom-Json -NoEnumerate
+          if ($LASTEXITCODE) { throw 'Could not list Yokaiste/YMB tags.' }
+          $tagMap = @{}; foreach ($p in $tagPages) { foreach ($t in $p) { $tagMap[[string]$t.name] = [string]$t.commit.sha } }
+          $relPages = (gh api --paginate --slurp 'repos/Yokaiste/YMB/releases?per_page=100') | ConvertFrom-Json -NoEnumerate
+          if ($LASTEXITCODE) { throw 'Could not list Yokaiste/YMB releases.' }
+          $minCi = [System.Management.Automation.SemanticVersion]'2.1.0'
+          $candidates = [Collections.Generic.List[object]]::new()
+          foreach ($p in $relPages) {
+            foreach ($r in $p) {
+              if ($r.draft -or -not $tagMap.ContainsKey([string]$r.tag_name)) { continue }
+              $assets = @($r.assets | Where-Object name -Like 'YMB-*-windows-x64.zip')
+              if ($assets.Count -ne 1 -or $assets[0].name -notmatch '^YMB-v?([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)-windows-x64\.zip$') { continue }
+              $ver = $null; if (-not [System.Management.Automation.SemanticVersion]::TryParse($Matches[1], [ref]$ver)) { continue }
+              if ($ver -lt $minCi -or $assets[0].digest -notmatch '^sha256:[0-9a-fA-F]{64}$' -or -not ([string]$assets[0].browser_download_url).StartsWith('https://github.com/Yokaiste/YMB/releases/download/')) { continue }
+              if (-not (Test-Req $ver $req)) { continue }
+              $isPre = [bool]$r.prerelease -or ([string]$r.tag_name -match '^(?i:preview|beta|alpha|rc|dev)$|(?:^|-)(?i:pre|preview|beta|alpha|rc|dev)(?:\.|$)') -or [bool]$ver.PreReleaseLabel
+              $candidates.Add([pscustomobject]@{ tag = [string]$r.tag_name; sha = $tagMap[[string]$r.tag_name]; version = $ver; prerelease = $isPre })
+            }
+          }
+          $chosen = if ($wantPre) { $candidates | Sort-Object @{ Expression = 'version'; Descending = $true }, prerelease | Select-Object -First 1 } else { $candidates | Sort-Object prerelease, @{ Expression = 'version'; Descending = $true } | Select-Object -First 1 }
+          if (-not $chosen) { throw "No matching YMB >= 2.1.0 release satisfies requires '$req'. Publish a matching YMB release or pass ymb_ref." }
+          Write-Host "Matched YMB $($chosen.version) ($($chosen.tag) @ $($chosen.sha)) for requires '$req' (preferPrerelease=$wantPre)."
+          "ref=$($chosen.sha)" >> $env:GITHUB_OUTPUT
+          "prefer_prerelease=$($wantPre.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+
+      - name: Fetch matched YMB CI scripts
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: Yokaiste/YMB
+          ref: ${{ steps.ymb_ref.outputs.ref }}
+          sparse-checkout: .github/scripts
+          path: ymb-ci
+          persist-credentials: false
+
+      - name: Resolve compatible YMB and dependencies
+        id: prepare
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          & (Join-Path $pwd 'ymb-ci/.github/scripts/mod-ci-prepare.ps1') `
+            -ProjectName $env:YMB_PROJECT `
+            -ModIdOverride $env:YMB_MOD_ID `
+            -PreferPrerelease:('${{ steps.ymb_ref.outputs.prefer_prerelease }}' -eq 'true') `
+            -ManualPublish $env:YMB_MANUAL_PUBLISH
+
+      - name: Update Rust toolchain
+        if: steps.prepare.outputs.has_rust == 'true'
+        run: rustup update stable --no-self-update
+
+      - name: Cache Cargo dependencies
+        if: steps.prepare.outputs.has_rust == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ steps.prepare.outputs.rust_workspaces }}
+
+      - name: Format, lint, and test mod generators
+        if: steps.prepare.outputs.has_rust == 'true'
+        run: |
+          & (Join-Path $pwd '../ymb-ci/.github/scripts/mod-ci-check-generators.ps1') `
+            -ModId '${{ steps.prepare.outputs.mod_id }}'
+
+      - name: Package and verify mod release
+        run: |
+          & (Join-Path $pwd '../ymb-ci/.github/scripts/mod-ci-package.ps1') `
+            -ModId '${{ steps.prepare.outputs.mod_id }}' `
+            -Prerelease:('${{ steps.prepare.outputs.prerelease }}' -eq 'true')
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: "YSM-portable-${{ github.sha }}"
+          if-no-files-found: error
+          path: YMB/mods/YSM/config/dist/**
+
+  publish:
+    if: github.event_name != 'pull_request' && needs.package.result == 'success' && needs.package.outputs.publish == 'true'
+    needs: package
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mod-publish-${{ github.repository }}
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.YMB_RELEASE_TOKEN || github.token }}
+      YMB_PROJECT: YSM
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: project
+          persist-credentials: false
+
+      - name: Fetch matched YMB CI scripts
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: Yokaiste/YMB
+          ref: ${{ needs.package.outputs.ymb_ref }}
+          sparse-checkout: .github/scripts
+          path: ymb-ci
+          persist-credentials: false
+
+      - name: Download checked artifacts
+        shell: pwsh
+        run: |
+          gh run download $env:GITHUB_RUN_ID --repo $env:GITHUB_REPOSITORY --name "$env:YMB_PROJECT-portable-$env:GITHUB_SHA" --dir dist
+          if ($LASTEXITCODE) { throw 'Could not download checked artifacts.' }
+
+      - name: Publish GitHub release
+        shell: pwsh
+        run: |
+          & (Join-Path $pwd 'ymb-ci/.github/scripts/mod-ci-publish.ps1') `
+            -ProjectName $env:YMB_PROJECT `
+            -DistDirectory 'dist'

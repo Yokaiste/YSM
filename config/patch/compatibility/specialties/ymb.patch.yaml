@@ -1,0 +1,13 @@
+version: 3
+id: ysm.compatibility.specialties
+name: Missing specialty vocabulary
+description: Restore missing vanilla specialty entries referenced by YSM units.
+enabled: true
+scope: prod
+# Intentional no-op when the selected base supplies the required entries.
+generators:
+  - id: specialties
+    root: mod
+    project: generator
+    binary: ysm
+    entry: specialties

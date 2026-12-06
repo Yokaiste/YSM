@@ -1,0 +1,428 @@
+{
+  "version": 2,
+  "nextDivisionNameToken": 69,
+  "nextDeckNameToken": 69,
+  "divisions": {
+    "YSM_COUNTRY_BEL_UNLIMITED": {
+      "guid": "75c12260-1f77-4e57-bb16-5acc20bf2d41",
+      "divisionNameToken": "YD00000001",
+      "deckNameToken": "YK00000001"
+    },
+    "YSM_COUNTRY_BEL_BALANCED": {
+      "guid": "5c9eb7a3-7ceb-402e-b56f-51943bd7a4a5",
+      "divisionNameToken": "YD00000002",
+      "deckNameToken": "YK00000002"
+    },
+    "YSM_COUNTRY_BEL_STATICBALANCED": {
+      "guid": "39469e7e-df66-4ec1-ae8b-1cb619cb18b6",
+      "divisionNameToken": "YD00000003",
+      "deckNameToken": "YK00000003"
+    },
+    "YSM_COUNTRY_BRZ_UNLIMITED": {
+      "guid": "160cc84e-ba94-48ba-b0b4-60eaf480b0a3",
+      "divisionNameToken": "YD00000004",
+      "deckNameToken": "YK00000004"
+    },
+    "YSM_COUNTRY_BRZ_BALANCED": {
+      "guid": "f449ccb2-c21c-4710-9fe2-95de6f29d0e4",
+      "divisionNameToken": "YD00000005",
+      "deckNameToken": "YK00000005"
+    },
+    "YSM_COUNTRY_BRZ_STATICBALANCED": {
+      "guid": "e9a6efd2-f53c-4694-bf7f-f78811337ab3",
+      "divisionNameToken": "YD00000006",
+      "deckNameToken": "YK00000006"
+    },
+    "YSM_COUNTRY_CAN_UNLIMITED": {
+      "guid": "024f9905-8e16-49cb-8272-319d9373f391",
+      "divisionNameToken": "YD00000007",
+      "deckNameToken": "YK00000007"
+    },
+    "YSM_COUNTRY_CAN_BALANCED": {
+      "guid": "e26ac76c-1371-410d-9efa-d5e79082fd80",
+      "divisionNameToken": "YD00000008",
+      "deckNameToken": "YK00000008"
+    },
+    "YSM_COUNTRY_CAN_STATICBALANCED": {
+      "guid": "90060b52-8f89-48f7-bad4-64699fdd9724",
+      "divisionNameToken": "YD00000009",
+      "deckNameToken": "YK00000009"
+    },
+    "YSM_COUNTRY_COL_UNLIMITED": {
+      "guid": "4f885247-247a-4e4e-b70a-f5d8706fc2ca",
+      "divisionNameToken": "YD00000010",
+      "deckNameToken": "YK00000010"
+    },
+    "YSM_COUNTRY_COL_BALANCED": {
+      "guid": "b04acfe9-be72-4571-bedf-18bacd729648",
+      "divisionNameToken": "YD00000011",
+      "deckNameToken": "YK00000011"
+    },
+    "YSM_COUNTRY_COL_STATICBALANCED": {
+      "guid": "4b744924-0d67-445e-90bf-031873f7f090",
+      "divisionNameToken": "YD00000012",
+      "deckNameToken": "YK00000012"
+    },
+    "YSM_COUNTRY_CUB_UNLIMITED": {
+      "guid": "a215c049-1649-4ae6-9562-65c495bc71ab",
+      "divisionNameToken": "YD00000013",
+      "deckNameToken": "YK00000013"
+    },
+    "YSM_COUNTRY_CUB_BALANCED": {
+      "guid": "d86371ca-309d-4bdb-89ac-92276dcff116",
+      "divisionNameToken": "YD00000014",
+      "deckNameToken": "YK00000014"
+    },
+    "YSM_COUNTRY_CUB_STATICBALANCED": {
+      "guid": "7fa600a5-e614-45ae-9c14-c04b2a79f862",
+      "divisionNameToken": "YD00000015",
+      "deckNameToken": "YK00000015"
+    },
+    "YSM_COUNTRY_DDR_UNLIMITED": {
+      "guid": "9258c1ef-aa3e-41ce-9b7a-ef13e1f6a3a3",
+      "divisionNameToken": "YD00000016",
+      "deckNameToken": "YK00000016"
+    },
+    "YSM_COUNTRY_DDR_BALANCED": {
+      "guid": "128280ac-8888-4b9d-bd9c-3e4272be97c4",
+      "divisionNameToken": "YD00000017",
+      "deckNameToken": "YK00000017"
+    },
+    "YSM_COUNTRY_DDR_STATICBALANCED": {
+      "guid": "c7ae179e-cab3-42f3-a9a0-482cbfc75043",
+      "divisionNameToken": "YD00000018",
+      "deckNameToken": "YK00000018"
+    },
+    "YSM_COUNTRY_DK_UNLIMITED": {
+      "guid": "fc61d34d-4ed2-4f3d-8c0d-077a3aef1bed",
+      "divisionNameToken": "YD00000019",
+      "deckNameToken": "YK00000019"
+    },
+    "YSM_COUNTRY_DK_BALANCED": {
+      "guid": "0f915366-5593-4110-ba96-f3341d04a323",
+      "divisionNameToken": "YD00000020",
+      "deckNameToken": "YK00000020"
+    },
+    "YSM_COUNTRY_DK_STATICBALANCED": {
+      "guid": "96857960-dabf-4372-8a0d-7a1ffcbeda3f",
+      "divisionNameToken": "YD00000021",
+      "deckNameToken": "YK00000021"
+    },
+    "YSM_COUNTRY_ESP_UNLIMITED": {
+      "guid": "ab3242aa-63dc-4680-b7cd-05526009af15",
+      "divisionNameToken": "YD00000022",
+      "deckNameToken": "YK00000022"
+    },
+    "YSM_COUNTRY_ESP_BALANCED": {
+      "guid": "821e66c8-5cc6-436c-9de4-beefe3febf9c",
+      "divisionNameToken": "YD00000023",
+      "deckNameToken": "YK00000023"
+    },
+    "YSM_COUNTRY_ESP_STATICBALANCED": {
+      "guid": "e0f21515-ee1f-428b-be54-e2873edf03e2",
+      "divisionNameToken": "YD00000024",
+      "deckNameToken": "YK00000024"
+    },
+    "YSM_COUNTRY_FR_UNLIMITED": {
+      "guid": "e3bb74c2-4f9c-4a42-9821-15b624b6d916",
+      "divisionNameToken": "YD00000025",
+      "deckNameToken": "YK00000025"
+    },
+    "YSM_COUNTRY_FR_BALANCED": {
+      "guid": "3d3a192e-65b6-4fe9-860b-b8f17ec8a8fb",
+      "divisionNameToken": "YD00000026",
+      "deckNameToken": "YK00000026"
+    },
+    "YSM_COUNTRY_FR_STATICBALANCED": {
+      "guid": "411baf83-294e-449b-8282-945a2372c19f",
+      "divisionNameToken": "YD00000027",
+      "deckNameToken": "YK00000027"
+    },
+    "YSM_COUNTRY_LUX_UNLIMITED": {
+      "guid": "dede19e9-4e48-4d7c-9b3a-72b7e1bd2da8",
+      "divisionNameToken": "YD00000028",
+      "deckNameToken": "YK00000028"
+    },
+    "YSM_COUNTRY_LUX_BALANCED": {
+      "guid": "b8a6604e-04c4-41b3-8aa8-34c975602cb0",
+      "divisionNameToken": "YD00000029",
+      "deckNameToken": "YK00000029"
+    },
+    "YSM_COUNTRY_LUX_STATICBALANCED": {
+      "guid": "47e5625f-8057-45a4-9ee4-5f28c56d8a74",
+      "divisionNameToken": "YD00000030",
+      "deckNameToken": "YK00000030"
+    },
+    "YSM_COUNTRY_NL_UNLIMITED": {
+      "guid": "30c8ae55-ae34-40a4-aa65-c9531f53ea48",
+      "divisionNameToken": "YD00000031",
+      "deckNameToken": "YK00000031"
+    },
+    "YSM_COUNTRY_NL_BALANCED": {
+      "guid": "dbd5cf79-7010-4ae6-b57a-5d1c5b85fb41",
+      "divisionNameToken": "YD00000032",
+      "deckNameToken": "YK00000032"
+    },
+    "YSM_COUNTRY_NL_STATICBALANCED": {
+      "guid": "da77f21d-81bc-44f5-a168-6362b82fe952",
+      "divisionNameToken": "YD00000033",
+      "deckNameToken": "YK00000033"
+    },
+    "YSM_COUNTRY_POL_UNLIMITED": {
+      "guid": "591aa2ff-5ce2-4abf-b4dc-aeca735b2c13",
+      "divisionNameToken": "YD00000034",
+      "deckNameToken": "YK00000034"
+    },
+    "YSM_COUNTRY_POL_BALANCED": {
+      "guid": "0f2db296-0396-41c7-adb7-f9062d149a17",
+      "divisionNameToken": "YD00000035",
+      "deckNameToken": "YK00000035"
+    },
+    "YSM_COUNTRY_POL_STATICBALANCED": {
+      "guid": "3a5ec1db-7766-4e42-8976-f0ea3e61aa25",
+      "divisionNameToken": "YD00000036",
+      "deckNameToken": "YK00000036"
+    },
+    "YSM_COUNTRY_RFA_UNLIMITED": {
+      "guid": "6fa4e5f4-451f-41d3-8c92-f62f6ebefa20",
+      "divisionNameToken": "YD00000037",
+      "deckNameToken": "YK00000037"
+    },
+    "YSM_COUNTRY_RFA_BALANCED": {
+      "guid": "94146c1e-450d-4c35-88cb-e71cc9c22009",
+      "divisionNameToken": "YD00000038",
+      "deckNameToken": "YK00000038"
+    },
+    "YSM_COUNTRY_RFA_STATICBALANCED": {
+      "guid": "58b91093-6d4b-4cb7-8049-9f94e23973c4",
+      "divisionNameToken": "YD00000039",
+      "deckNameToken": "YK00000039"
+    },
+    "YSM_COUNTRY_SOV_UNLIMITED": {
+      "guid": "cab8fbb0-afdc-4a9a-aadc-068c85608d27",
+      "divisionNameToken": "YD00000040",
+      "deckNameToken": "YK00000040"
+    },
+    "YSM_COUNTRY_SOV_BALANCED": {
+      "guid": "e673ed92-dfed-435f-94cb-6e9767a0542e",
+      "divisionNameToken": "YD00000041",
+      "deckNameToken": "YK00000041"
+    },
+    "YSM_COUNTRY_SOV_STATICBALANCED": {
+      "guid": "3b978619-e0be-4892-a840-657f7580f7f5",
+      "divisionNameToken": "YD00000042",
+      "deckNameToken": "YK00000042"
+    },
+    "YSM_COUNTRY_TCH_UNLIMITED": {
+      "guid": "ec36805c-c34e-4727-b9d4-b3733c0b21c2",
+      "divisionNameToken": "YD00000043",
+      "deckNameToken": "YK00000043"
+    },
+    "YSM_COUNTRY_TCH_BALANCED": {
+      "guid": "647445d6-273d-4223-bcc9-d25d876a9a33",
+      "divisionNameToken": "YD00000044",
+      "deckNameToken": "YK00000044"
+    },
+    "YSM_COUNTRY_TCH_STATICBALANCED": {
+      "guid": "29e18c8f-7c60-4e93-9eb8-8db99923d0a0",
+      "divisionNameToken": "YD00000045",
+      "deckNameToken": "YK00000045"
+    },
+    "YSM_COUNTRY_UK_UNLIMITED": {
+      "guid": "e02a7211-3659-4dee-bec4-53900a148b12",
+      "divisionNameToken": "YD00000046",
+      "deckNameToken": "YK00000046"
+    },
+    "YSM_COUNTRY_UK_BALANCED": {
+      "guid": "4b2d9f17-ffeb-433c-ab42-f3284432d506",
+      "divisionNameToken": "YD00000047",
+      "deckNameToken": "YK00000047"
+    },
+    "YSM_COUNTRY_UK_STATICBALANCED": {
+      "guid": "8a7bdbbf-8f9c-4852-aea2-ee8bf31c472d",
+      "divisionNameToken": "YD00000048",
+      "deckNameToken": "YK00000048"
+    },
+    "YSM_COUNTRY_US_UNLIMITED": {
+      "guid": "56db066f-e81a-46b8-b599-32bfdeab19fb",
+      "divisionNameToken": "YD00000049",
+      "deckNameToken": "YK00000049"
+    },
+    "YSM_COUNTRY_US_BALANCED": {
+      "guid": "899cc64e-c952-4b37-80a6-0abb7c1d88c0",
+      "divisionNameToken": "YD00000050",
+      "deckNameToken": "YK00000050"
+    },
+    "YSM_COUNTRY_US_STATICBALANCED": {
+      "guid": "2f114d26-b2d2-4fc2-a974-af85970fdea5",
+      "divisionNameToken": "YD00000051",
+      "deckNameToken": "YK00000051"
+    },
+    "YSM_COUNTRY_VEN_UNLIMITED": {
+      "guid": "2577b180-14d1-4812-8185-b0f505ddd3ba",
+      "divisionNameToken": "YD00000052",
+      "deckNameToken": "YK00000052"
+    },
+    "YSM_COUNTRY_VEN_BALANCED": {
+      "guid": "973900fe-9dc6-4f99-b249-c1244a6f7cc0",
+      "divisionNameToken": "YD00000053",
+      "deckNameToken": "YK00000053"
+    },
+    "YSM_COUNTRY_VEN_STATICBALANCED": {
+      "guid": "0f68cd9a-5ba2-4f71-8d21-7c2a7aa36df7",
+      "divisionNameToken": "YD00000054",
+      "deckNameToken": "YK00000054"
+    },
+    "YSM_SIDE_NATO_UNLIMITED": {
+      "guid": "25508514-7547-4a94-8a34-9031e8930aca",
+      "divisionNameToken": "YD00000055",
+      "deckNameToken": "YK00000055"
+    },
+    "YSM_SIDE_NATO_BALANCED": {
+      "guid": "48296d2c-3077-42ee-b8e1-7b7b7a3a8333",
+      "divisionNameToken": "YD00000056",
+      "deckNameToken": "YK00000056"
+    },
+    "YSM_SIDE_NATO_STATICBALANCED": {
+      "guid": "8d8c1d15-b8e5-4274-aaf6-bf7a0fea700b",
+      "divisionNameToken": "YD00000057",
+      "deckNameToken": "YK00000057"
+    },
+    "YSM_SIDE_PACT_UNLIMITED": {
+      "guid": "60b78098-2d70-40cf-8323-c6fed7ce7cb7",
+      "divisionNameToken": "YD00000058",
+      "deckNameToken": "YK00000058"
+    },
+    "YSM_SIDE_PACT_BALANCED": {
+      "guid": "817b4edb-d6c5-4b7e-85d5-e902fb4e87f3",
+      "divisionNameToken": "YD00000059",
+      "deckNameToken": "YK00000059"
+    },
+    "YSM_SIDE_PACT_STATICBALANCED": {
+      "guid": "1b626a44-c76c-48ab-b88d-7f67cf01a98d",
+      "divisionNameToken": "YD00000060",
+      "deckNameToken": "YK00000060"
+    },
+    "YSM_ALL_BLUE_UNLIMITED": {
+      "guid": "0fc408e5-3a8f-424d-b44a-e82b827316d4",
+      "divisionNameToken": "YD00000061",
+      "deckNameToken": "YK00000061"
+    },
+    "YSM_ALL_BLUE_BALANCED": {
+      "guid": "3ffb78de-9ecf-4fb5-bc68-2158d3a2c9a0",
+      "divisionNameToken": "YD00000062",
+      "deckNameToken": "YK00000062"
+    },
+    "YSM_ALL_BLUE_STATICBALANCED": {
+      "guid": "ac0c3a54-693e-433b-af02-652382b56a9b",
+      "divisionNameToken": "YD00000063",
+      "deckNameToken": "YK00000063"
+    },
+    "YSM_ALL_RED_UNLIMITED": {
+      "guid": "e015afc0-fdf3-46d3-9a5d-7586122f1de5",
+      "divisionNameToken": "YD00000064",
+      "deckNameToken": "YK00000064"
+    },
+    "YSM_ALL_RED_BALANCED": {
+      "guid": "bfd47688-4279-48c3-af78-a05a37795895",
+      "divisionNameToken": "YD00000065",
+      "deckNameToken": "YK00000065"
+    },
+    "YSM_ALL_RED_STATICBALANCED": {
+      "guid": "ee04e46d-022b-4d3f-abd1-3188cb44d970",
+      "divisionNameToken": "YD00000066",
+      "deckNameToken": "YK00000066"
+    }
+  },
+  "serializer": {
+    "nextDivisionId": 477,
+    "nextUnitId": 23,
+    "divisionIds": {
+      "Descriptor_Deck_Division_YSM_ALL_BLUE_BALANCED": 0,
+      "Descriptor_Deck_Division_YSM_ALL_BLUE_STATICBALANCED": 1,
+      "Descriptor_Deck_Division_YSM_ALL_BLUE_UNLIMITED": 2,
+      "Descriptor_Deck_Division_YSM_ALL_RED_BALANCED": 3,
+      "Descriptor_Deck_Division_YSM_ALL_RED_STATICBALANCED": 6,
+      "Descriptor_Deck_Division_YSM_ALL_RED_UNLIMITED": 7,
+      "Descriptor_Deck_Division_YSM_COUNTRY_BEL_BALANCED": 16,
+      "Descriptor_Deck_Division_YSM_COUNTRY_BEL_STATICBALANCED": 31,
+      "Descriptor_Deck_Division_YSM_COUNTRY_BEL_UNLIMITED": 32,
+      "Descriptor_Deck_Division_YSM_COUNTRY_BRZ_BALANCED": 80,
+      "Descriptor_Deck_Division_YSM_COUNTRY_BRZ_STATICBALANCED": 86,
+      "Descriptor_Deck_Division_YSM_COUNTRY_BRZ_UNLIMITED": 88,
+      "Descriptor_Deck_Division_YSM_COUNTRY_CAN_BALANCED": 100,
+      "Descriptor_Deck_Division_YSM_COUNTRY_CAN_STATICBALANCED": 101,
+      "Descriptor_Deck_Division_YSM_COUNTRY_CAN_UNLIMITED": 102,
+      "Descriptor_Deck_Division_YSM_COUNTRY_COL_BALANCED": 186,
+      "Descriptor_Deck_Division_YSM_COUNTRY_COL_STATICBALANCED": 187,
+      "Descriptor_Deck_Division_YSM_COUNTRY_COL_UNLIMITED": 188,
+      "Descriptor_Deck_Division_YSM_COUNTRY_CUB_BALANCED": 189,
+      "Descriptor_Deck_Division_YSM_COUNTRY_CUB_STATICBALANCED": 190,
+      "Descriptor_Deck_Division_YSM_COUNTRY_CUB_UNLIMITED": 191,
+      "Descriptor_Deck_Division_YSM_COUNTRY_DDR_BALANCED": 192,
+      "Descriptor_Deck_Division_YSM_COUNTRY_DDR_STATICBALANCED": 193,
+      "Descriptor_Deck_Division_YSM_COUNTRY_DDR_UNLIMITED": 198,
+      "Descriptor_Deck_Division_YSM_COUNTRY_DK_BALANCED": 199,
+      "Descriptor_Deck_Division_YSM_COUNTRY_DK_STATICBALANCED": 202,
+      "Descriptor_Deck_Division_YSM_COUNTRY_DK_UNLIMITED": 203,
+      "Descriptor_Deck_Division_YSM_COUNTRY_ESP_BALANCED": 204,
+      "Descriptor_Deck_Division_YSM_COUNTRY_ESP_STATICBALANCED": 206,
+      "Descriptor_Deck_Division_YSM_COUNTRY_ESP_UNLIMITED": 320,
+      "Descriptor_Deck_Division_YSM_COUNTRY_FR_BALANCED": 382,
+      "Descriptor_Deck_Division_YSM_COUNTRY_FR_STATICBALANCED": 409,
+      "Descriptor_Deck_Division_YSM_COUNTRY_FR_UNLIMITED": 412,
+      "Descriptor_Deck_Division_YSM_COUNTRY_LUX_BALANCED": 413,
+      "Descriptor_Deck_Division_YSM_COUNTRY_LUX_STATICBALANCED": 414,
+      "Descriptor_Deck_Division_YSM_COUNTRY_LUX_UNLIMITED": 415,
+      "Descriptor_Deck_Division_YSM_COUNTRY_NL_BALANCED": 416,
+      "Descriptor_Deck_Division_YSM_COUNTRY_NL_STATICBALANCED": 417,
+      "Descriptor_Deck_Division_YSM_COUNTRY_NL_UNLIMITED": 418,
+      "Descriptor_Deck_Division_YSM_COUNTRY_POL_BALANCED": 419,
+      "Descriptor_Deck_Division_YSM_COUNTRY_POL_STATICBALANCED": 423,
+      "Descriptor_Deck_Division_YSM_COUNTRY_POL_UNLIMITED": 431,
+      "Descriptor_Deck_Division_YSM_COUNTRY_RFA_BALANCED": 450,
+      "Descriptor_Deck_Division_YSM_COUNTRY_RFA_STATICBALANCED": 451,
+      "Descriptor_Deck_Division_YSM_COUNTRY_RFA_UNLIMITED": 453,
+      "Descriptor_Deck_Division_YSM_COUNTRY_SOV_BALANCED": 454,
+      "Descriptor_Deck_Division_YSM_COUNTRY_SOV_STATICBALANCED": 455,
+      "Descriptor_Deck_Division_YSM_COUNTRY_SOV_UNLIMITED": 456,
+      "Descriptor_Deck_Division_YSM_COUNTRY_TCH_BALANCED": 457,
+      "Descriptor_Deck_Division_YSM_COUNTRY_TCH_STATICBALANCED": 458,
+      "Descriptor_Deck_Division_YSM_COUNTRY_TCH_UNLIMITED": 459,
+      "Descriptor_Deck_Division_YSM_COUNTRY_UK_BALANCED": 460,
+      "Descriptor_Deck_Division_YSM_COUNTRY_UK_STATICBALANCED": 461,
+      "Descriptor_Deck_Division_YSM_COUNTRY_UK_UNLIMITED": 462,
+      "Descriptor_Deck_Division_YSM_COUNTRY_US_BALANCED": 463,
+      "Descriptor_Deck_Division_YSM_COUNTRY_US_STATICBALANCED": 464,
+      "Descriptor_Deck_Division_YSM_COUNTRY_US_UNLIMITED": 465,
+      "Descriptor_Deck_Division_YSM_COUNTRY_VEN_BALANCED": 466,
+      "Descriptor_Deck_Division_YSM_COUNTRY_VEN_STATICBALANCED": 467,
+      "Descriptor_Deck_Division_YSM_COUNTRY_VEN_UNLIMITED": 468,
+      "Descriptor_Deck_Division_YSM_SIDE_NATO_BALANCED": 469,
+      "Descriptor_Deck_Division_YSM_SIDE_NATO_STATICBALANCED": 470,
+      "Descriptor_Deck_Division_YSM_SIDE_NATO_UNLIMITED": 471,
+      "Descriptor_Deck_Division_YSM_SIDE_PACT_BALANCED": 472,
+      "Descriptor_Deck_Division_YSM_SIDE_PACT_STATICBALANCED": 473,
+      "Descriptor_Deck_Division_YSM_SIDE_PACT_UNLIMITED": 474
+    },
+    "unitIds": {
+      "Descriptor_Unit_YC_Illegal": 0,
+      "Descriptor_Unit_YC_Oracle": 1,
+      "Descriptor_Unit_YN_Nuke": 2,
+      "Descriptor_Unit_YN_Nuke_X2": 3,
+      "Descriptor_Unit_YS_Doomsday": 4,
+      "Descriptor_Unit_YS_Supply_Amphibious": 5,
+      "Descriptor_Unit_YS_Supply_Base": 6,
+      "Descriptor_Unit_YS_Supply_Bunker": 7,
+      "Descriptor_Unit_YS_Supply_Heli": 8,
+      "Descriptor_Unit_YS_Supply_Truck": 9,
+      "Descriptor_Unit_YZ_Breaker": 10,
+      "Descriptor_Unit_YZ_Demolisher": 11,
+      "Descriptor_Unit_YZ_PackLeader": 13,
+      "Descriptor_Unit_YZ_Screecher": 16,
+      "Descriptor_Unit_YZ_Smoker": 18,
+      "Descriptor_Unit_YZ_Stalker": 20,
+      "Descriptor_Unit_YZ_Swarm": 22
+    }
+  }
+}

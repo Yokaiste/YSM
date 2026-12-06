@@ -1,0 +1,25 @@
+mod analysis;
+mod cache;
+mod cards;
+pub mod checks;
+mod combat;
+pub mod config;
+mod contexts;
+mod data;
+mod engine;
+mod focus;
+mod metrics;
+mod parse;
+mod premade;
+mod render;
+mod roles;
+mod rules;
+mod scoring;
+mod selection;
+mod serializer;
+mod similarity;
+pub mod store;
+mod transport;
+mod weapons;
+
+pub use engine::generate;

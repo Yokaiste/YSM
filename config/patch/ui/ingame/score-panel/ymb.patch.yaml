@@ -1,0 +1,15 @@
+version: 3
+id: 'ysm.ui.ingame.score-panel'
+name: 'YSM Score Panel'
+description: 'Show the score without its background panel.'
+enabled: true
+scope: 'prod'
+optional: true
+targets:
+  - file: 'GameData/UserInterface/Use/InGame/UISpecificHUDScoreView.ndf'
+    operations:
+      - op: 'remove'
+        selector:
+          kind: 'field'
+          by: 'path'
+          value: 'MainScorePanelComponent.BackgroundComponents'

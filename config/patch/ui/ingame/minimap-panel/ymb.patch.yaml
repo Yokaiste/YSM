@@ -1,0 +1,15 @@
+version: 3
+id: 'ysm.ui.ingame.minimap-panel'
+name: 'YSM Minimap Panel'
+description: 'Show the minimap without its outer frame.'
+enabled: true
+scope: 'prod'
+optional: true
+targets:
+  - file: 'GameData/UserInterface/Use/InGame/UISpecificMiniMapInfoView.ndf'
+    operations:
+      - op: 'remove'
+        selector:
+          kind: 'field'
+          by: 'path'
+          value: 'BUCKSpecificMiniMapInfoMainComponentDescriptor.Components.[PanelRoundedCorner]'
