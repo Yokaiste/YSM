@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.bmp binary
+*.dds binary
+*.jpg binary
+*.jpeg binary
+*.mov binary
+*.png binary
+*.tga binary
+*.webm binary
+*.webp binary
+*.zip binary

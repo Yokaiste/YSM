@@ -1,0 +1,13 @@
+version: 3
+id: ysm.customization.sellable
+name: YSM Sellable Units
+description: Let every ground unit and helicopter be sold manually.
+enabled: false
+scope: prod
+
+generators:
+  - id: sellable
+    root: mod
+    project: generator
+    binary: ysm
+    entry: sellable
