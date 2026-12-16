@@ -1,0 +1,22 @@
+name: Release
+
+on:
+  push:
+    branches: [master, dev, "[0-9]*.[0-9]*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: Yokaiste/YMB/.github/workflows/mod-release.yml@master
+    with:
+      mod-name: YSM

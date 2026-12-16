@@ -1,0 +1,15 @@
+configVersion: 4
+
+id: ysm.compatibility.specialties
+name: YSM Specialty Compatibility
+description: Restore missing vanilla specialty entries referenced by YSM units.
+
+enabled: true
+scope: prod
+
+generators:
+  - id: specialties
+    root: mod
+    project: generator
+    binary: ysm
+    entry: specialties

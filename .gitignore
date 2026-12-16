@@ -1,0 +1,5 @@
+/config/generator/Cargo.toml
+/config/generator/target/
+/config/dist/
+/config/.ymb/generators/
+/config/.ymb/dist.lock

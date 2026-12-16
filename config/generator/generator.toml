@@ -1,0 +1,7 @@
+[dependencies]
+indexmap = { version = "2", features = ["serde"] }
+png = "0.18.1"
+qrcodegen = "1.8.0"
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
